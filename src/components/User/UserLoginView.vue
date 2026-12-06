@@ -15,16 +15,13 @@ const user = reactive({
 
 async function handleSubmit() {
     const response = await UserLogin(user)
-    const responseBody = await response.json()
-    console.log(responseBody)
+    console.log(response)
 
-    if (response.status !== 200) {
-        await alertError(responseBody.error);
-    } else {
-        token.value = responseBody.data.token
-        await router.push({
-            path: "/dashboard"
-        })
+    try {
+        token.value = response.data.token
+        await router.push('/dashboard/')
+    } catch (error) {
+        await alertError(response.error)
     }
 }
 
