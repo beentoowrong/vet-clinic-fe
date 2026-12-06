@@ -1,53 +1,12 @@
-type UserRegisterRequest = {
-    name: string;
-    email: string;
-    password: string;
-    phoneNumber: string;
-    address: string;
-};
+import api from '@/services/api'
+import type { UserLoginRequest, UserRegisterRequest } from '../../types/auth'
 
-type UserLoginRequest = {
-    email: string;
-    password: string;
-};
+export const userRegister = async(data: UserRegisterRequest) => {
+    const response =  await api.post('/auth/register', data)
+    return response.data
+}
 
-export const userRegister = async ({
-    name,
-    email,
-    password,
-    phoneNumber,
-    address
-}: UserRegisterRequest) => {
-    return await fetch(`${import.meta.env.VITE_API_PATH}/auth/register`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-            name,
-            email,
-            password,
-            phoneNumber,
-            address
-        }),
-    });
-};
-
-export const UserLogin = async ({
-    email,
-    password
-}: UserLoginRequest) => {
-    return await fetch(`${import.meta.env.VITE_API_PATH}/auth/login`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-
-            email,
-            password
-        }),
-    });
+export const UserLogin = async(data: UserLoginRequest) => {
+    const response = await api.post('/auth/login', data)
+    return response.data
 }

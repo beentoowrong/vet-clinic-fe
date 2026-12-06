@@ -17,17 +17,12 @@ const user = reactive({
 
 async function handleSubmit() {
     const response = await userRegister(user)
-    const responseBody = await response.json()
-
-    console.log(responseBody)
-
-    if (response.status !== 200) {
-        await alertError(responseBody.error);
-    } else {
-        await alertSuccess("User registered successfully!")
-        await router.push({
-            path: "/auth/login"
-        })
+    console.log(response)
+    try {
+        await alertSuccess(response.message)
+        await router.push('/auth/login')
+    } catch (error) {
+        await alertError(response.error)
     }
 }
 

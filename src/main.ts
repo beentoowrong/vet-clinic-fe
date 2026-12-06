@@ -1,5 +1,6 @@
 import './assets/main.css'
 import { createApp } from 'vue'
+import { createPinia } from 'pinia'
 import App from './App.vue'
 import 'flowbite'
 import { createRouter, createWebHistory } from 'vue-router'
@@ -40,4 +41,6 @@ const router = createRouter({
     ]
 })
 
-createApp(App).use(router).mount('#app')
+
+const pinia = createPinia()
+createApp(App).use(pinia).use(router).mount('#app')
