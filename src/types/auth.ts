@@ -1,3 +1,12 @@
+export type UserRole = 'OWNER' | 'DOCTOR' | 'ADMIN'
+
+export interface AuthUser {
+    id: number;
+    name: string;
+    email: string;
+    role: UserRole;
+} 
+
 export interface UserLoginRequest {
     email: string;
     password: string;

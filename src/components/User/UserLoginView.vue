@@ -1,30 +1,31 @@
 <script setup lang="ts">
 import { alertError } from '@/lib/alert';
 import { UserLogin } from '@/lib/api/AuthApi';
-import { useLocalStorage } from '@vueuse/core';
+import { useUserStore } from '@/stores/user.store';
+import axios from 'axios';
 import { reactive } from 'vue';
 import { useRouter } from 'vue-router';
 
 
 const router = useRouter()
-let token = useLocalStorage("token", "")
+const userStore = useUserStore()
 const user = reactive({
     email: "",
     password: "",
 })
 
 async function handleSubmit() {
+  try {
     const response = await UserLogin(user)
-    console.log(response)
-
-    try {
-        token.value = response.data.token
-        await router.push('/dashboard/')
-    } catch (error) {
-        await alertError(response.error)
-    }
+    userStore.setUser(response.data.user, response.data.token)
+    await router.push('/dashboard')
+  } catch (error) {
+    const message = axios.isAxiosError(error)
+      ? error.response?.data?.message
+      : 'Login failed'
+    await alertError(message ?? 'Login failed')
+  }
 }
-
 
 </script>
 

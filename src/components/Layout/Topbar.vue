@@ -1,5 +1,29 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useRouter } from 'vue-router'
+import { useUserStore } from '@/stores/user.store'
 
+const userStore = useUserStore()
+const { user, isLoggedIn } = storeToRefs(userStore)
+const router = useRouter()
+
+const menuOpen = ref(false)
+
+const initials = computed(() =>
+  (user.value?.name ?? '')
+    .split(' ')
+    .map((part) => part.charAt(0))
+    .slice(0, 2)
+    .join('')
+    .toUpperCase(),
+)
+
+function handleLogout() {
+  menuOpen.value = false
+  userStore.logout()
+  router.push('/auth/login')
+}
 </script>
 
 <template>
@@ -19,39 +43,52 @@
         </a>
       </div>
       <div class="flex items-center">
-          <div class="flex items-center ms-3">
-            <div>
-              <button type="button" class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600" aria-expanded="false" data-dropdown-toggle="dropdown-user">
-                <span class="sr-only">Open user menu</span>
-                <img class="w-8 h-8 rounded-full" src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="user photo">
-              </button>
-            </div>
-            <div class="z-50 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44" id="dropdown-user">
-              <div class="px-4 py-3 border-b border-default-medium" role="none">
-                <p class="text-sm font-medium text-heading" role="none">
-                  Neil Sims
-                </p>
-                <p class="text-sm text-body truncate" role="none">
-                  neil.sims@flowbite.com
-                </p>
+        <div class="relative flex items-center ms-3">
+          <template v-if="isLoggedIn">
+            <button
+              type="button"
+              class="flex text-sm rounded-full focus:ring-4 focus:ring-gray-300"
+              :aria-expanded="menuOpen"
+              @click="menuOpen = !menuOpen"
+            >
+              <span class="sr-only">Open user menu</span>
+              <span class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-800 text-white text-sm font-medium">
+                {{ initials }}
+              </span>
+            </button>
+
+            <div
+              v-if="menuOpen"
+              class="absolute right-0 top-0 z-50 bg-white border border-gray-200 rounded-base shadow-lg w-56"
+            >
+              <div class="px-4 py-3 border-b border-gray-200">
+                <p class="text-sm font-medium text-gray-900">{{ user?.name }}</p>
+                <p class="text-sm text-gray-500 truncate">{{ user?.email }}</p>
               </div>
-              <ul class="p-2 text-sm text-body font-medium" role="none">
+              <ul class="p-2 text-sm font-medium">
                 <li>
-                  <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded" role="menuitem">Dashboard</a>
+                  <RouterLink
+                    to="/dashboard"
+                    class="block w-full p-2 rounded hover:bg-gray-100"
+                    @click="menuOpen = false"
+                  >
+                    Profile
+                  </RouterLink>
                 </li>
                 <li>
-                  <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded" role="menuitem">Settings</a>
-                </li>
-                <li>
-                  <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded" role="menuitem">Earnings</a>
-                </li>
-                <li>
-                  <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded" role="menuitem">Sign out</a>
+                  <button
+                    type="button"
+                    class="block w-full text-left p-2 rounded hover:bg-gray-100"
+                    @click="handleLogout"
+                  >
+                    Sign out
+                  </button>
                 </li>
               </ul>
             </div>
-          </div>
+          </template>
         </div>
+      </div>
     </div>
   </div>
 </nav>
