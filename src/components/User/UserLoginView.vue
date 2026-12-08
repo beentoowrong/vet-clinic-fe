@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { alertError } from '@/lib/alert';
-import { UserLogin } from '@/lib/api/AuthApi';
+import { UserLogin } from '@/lib/api/AuthApiService';
 import { useUserStore } from '@/stores/user.store';
 import axios from 'axios';
 import { reactive } from 'vue';

@@ -1,7 +1,7 @@
 
 <script setup lang="ts">
 import { alertError, alertSuccess } from '@/lib/alert';
-import { userRegister } from '@/lib/api/AuthApi';
+import { userRegister } from '@/lib/api/AuthApiService';
 import { reactive } from 'vue';
 import { useRouter } from 'vue-router';
 

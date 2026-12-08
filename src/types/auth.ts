@@ -1,4 +1,4 @@
-export type UserRole = 'OWNER' | 'DOCTOR' | 'ADMIN'
+export type UserRole = 'OWNER' | 'DOCTOR' | 'ADMIN' | 'SUPER_ADMIN'
 
 export interface AuthUser {
     id: number;
